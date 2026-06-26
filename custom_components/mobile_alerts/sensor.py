@@ -381,7 +381,11 @@ class MobileAlertesPeriodRainSensor(MobileAlertesSensor):
         result: float | None = None
         rain_sensor = self._get_rain_sensor()
         if rain_sensor is not None:
-            curr_value = float(rain_sensor._attr_native_value)
+            curr_value = 0.0
+            try:
+                curr_value = float(rain_sensor._attr_native_value)
+            except Exception:
+                curr_value = 0.0
             prior_value = rain_sensor.prior_value
             if (
                 prior_value >= 0 and 
