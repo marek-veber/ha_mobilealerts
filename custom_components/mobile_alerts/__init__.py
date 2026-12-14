@@ -35,15 +35,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     gateway_ip = gateway.ip_address
     proxy_ip = await async_get_source_ip(hass, gateway_ip)
-    dst_proxy_host = "192.168.8.47"
-    proxy_port = 43021
     _LOGGER.debug("async_setup_entry gateway_ip %s, proxy_ip %s", gateway_ip, proxy_ip)
-    proxy = Proxy(None, proxy_ip, proxy_port)
+    proxy = Proxy(None, proxy_ip)
 
     coordinator = MobileAlertesDataCoordinator(hass, entry, proxy, gateway)
 
     await proxy.start()
-    proxy.attach_gateway(gateway, dst_proxy_host)
+    proxy.attach_gateway(gateway)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 

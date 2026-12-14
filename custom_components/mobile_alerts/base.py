@@ -262,7 +262,7 @@ class MobileAlertesEntity(CoordinatorEntity, RestoreEntity):
         result: float = -1
         if self._sensor is not None and self._sensor.last_update is not None:
             if self._measurement is not None and self._measurement.has_prior_value:
-                if self._measurement.prior_value is not None:
+                if self._measurement.prior_value is not None and self._measurement.prior_value != 'unavailable':
                     result = float(self._measurement.prior_value)
         elif self._last_extra_data is not None:
             extra_state_attributes = self._last_extra_data.as_dict()
